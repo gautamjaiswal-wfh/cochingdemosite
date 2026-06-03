@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cochin Institute — Excellence in Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F4EF;
+  --bg2:#EEE9E0;
+  --bg3:#E5DDD0;
+  --navy:#0D1B2A;
+  --navy2:#162236;
+  --teal:#1A6B72;
+  --gold:#C9943A;
+  --gold2:#E5AE50;
+  --copper:#B5612A;
+  --muted:#7A6E62;
+  --muted2:#B0A898;
+  --border:rgba(13,27,42,.1);
+  --s1:0 4px 24px rgba(13,27,42,.10);
+  --s2:0 20px 60px rgba(13,27,42,.16);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 6%;transition:.4s;}
+nav.solid{background:rgba(247,244,239,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{text-decoration:none;display:flex;align-items:center;gap:.8rem;}
+.logo-mark{width:36px;height:36px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;}
+.logo-text{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;letter-spacing:.5px;color:var(--navy);}
+.logo-text span{display:block;font-size:.55rem;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-family:'Jost',sans-serif;margin-top:.1rem;}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:.2s;}
+.nav-links a:hover{color:var(--navy);}
+.napply{background:var(--navy)!important;color:var(--bg)!important;padding:.5rem 1.5rem;border-radius:2px;font-weight:500!important;transition:background .2s,transform .2s!important;}
+.napply:hover{background:var(--gold)!important;transform:translateY(-1px)!important;}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:501;}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--navy);}
+
+/* ── HERO SLIDER ── */
+#hero{position:relative;height:100vh;overflow:hidden;}
+.slides{position:absolute;inset:0;}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease,transform 7s ease;transform:scale(1.05);}
+.slide.active{opacity:1;transform:scale(1);}
+.sl1{background-image:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600&q=85');}
+.sl2{background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=85');}
+.sl3{background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=85');}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(105deg,rgba(13,27,42,.85) 0%,rgba(13,27,42,.6) 45%,rgba(13,27,42,.2) 100%);}
+.hero-ov::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,.7) 0%,transparent 55%);}
+.slide-watermark{position:absolute;right:4%;bottom:4%;font-family:'Playfair Display',serif;font-size:clamp(6rem,14vw,13rem);font-weight:700;font-style:italic;color:rgba(247,244,239,.04);line-height:1;pointer-events:none;z-index:5;transition:.8s;}
+.hero-progress{position:absolute;bottom:0;left:0;height:2px;background:var(--gold);width:0%;z-index:10;transition:width .1s linear;}
+.hero-dots{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.8rem;z-index:10;}
+.hdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s;}
+.hdot.active{background:var(--gold2);transform:scale(1.4);}
+.slide-caption{position:absolute;bottom:3.5rem;right:6%;z-index:6;text-align:right;}
+.sc-num{font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);margin-bottom:.4rem;}
+.sc-label{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.9rem,1.8vw,1.15rem);color:rgba(255,255,255,.45);}
+.hero-content{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;padding:0 6%;max-width:860px;}
+.h-eyebrow{font-size:.64rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold2);margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;opacity:0;animation:up .7s .15s forwards;}
+.h-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold2);}
+h1.ih{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,7vw,6.5rem);line-height:1.02;font-weight:700;letter-spacing:-.5px;margin-bottom:1.8rem;color:#F7F4EF;opacity:0;animation:up .8s .3s forwards;}
+h1.ih em{font-style:italic;color:var(--gold2);}
+h1.ih .outline{-webkit-text-stroke:1.5px rgba(247,244,239,.3);color:transparent;}
+.h-sub{font-size:.95rem;font-weight:300;color:rgba(247,244,239,.6);max-width:420px;line-height:1.8;margin-bottom:2.5rem;opacity:0;animation:up .7s .45s forwards;}
+.h-btns{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:up .7s .6s forwards;}
+.btn-gold{background:var(--gold);color:#fff;border:none;padding:.95rem 2.4rem;font-family:'Jost',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;border-radius:2px;transition:.25s;box-shadow:0 8px 28px rgba(201,148,58,.4);}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,148,58,.5);}
+.btn-ghost-w{background:transparent;color:rgba(247,244,239,.8);border:1.5px solid rgba(247,244,239,.25);padding:.9rem 2rem;font-family:'Jost',sans-serif;font-size:.76rem;font-weight:400;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;border-radius:2px;transition:.25s;}
+.btn-ghost-w:hover{border-color:var(--gold2);color:var(--gold2);}
+.scroll-i{position:absolute;bottom:2.2rem;left:6%;z-index:10;display:flex;align-items:center;gap:.8rem;font-size:.58rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.scroll-i::before{content:'';width:1px;height:36px;background:linear-gradient(to bottom,var(--gold2),transparent);animation:sp 2s infinite;}
+
+/* ── STRIP ── */
+#strip{background:var(--navy);padding:0;}
+.strip-row{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.strip-item{padding:2rem 2.5rem;border-right:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:1rem;}
+.strip-item:last-child{border:none;}
+.strip-ico{font-size:1.4rem;}
+.strip-lbl{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:rgba(247,244,239,.3);margin-bottom:.2rem;}
+.strip-val{font-size:.88rem;font-weight:300;color:rgba(247,244,239,.72);}
+
+/* ── SECTION ── */
+section{padding:8rem 6%;}
+.w{max-width:1200px;margin:0 auto;}
+.lbl{font-size:.62rem;letter-spacing:4.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:flex;align-items:center;gap:10px;}
+.lbl::before{content:'';width:18px;height:1px;background:var(--gold);}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.2px;line-height:1.08;margin-bottom:.8rem;color:var(--navy);}
+h2 em{color:var(--gold);font-style:italic;}
+.sub{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.8;max-width:440px;margin-bottom:3.5rem;}
+.r{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.r.v{opacity:1;transform:none;}
+.r.d1{transition-delay:.1s;}.r.d2{transition-delay:.2s;}.r.d3{transition-delay:.3s;}.r.d4{transition-delay:.4s;}
+
+/* ── PROGRAMS ── */
+#programs{background:var(--bg);}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.pcard{background:var(--bg2);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:transform .45s,box-shadow .45s;transform-style:preserve-3d;cursor:default;}
+.pcard:hover{transform:translateY(-9px) rotateX(3deg) rotateY(-1.5deg);box-shadow:var(--s2);}
+.pc-img{width:100%;aspect-ratio:16/10;overflow:hidden;}
+.pc-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.92);transition:transform .6s,filter .5s;}
+.pcard:hover .pc-img img{transform:scale(1.06);filter:saturate(1) brightness(.98);}
+.pc-body{padding:1.8rem;}
+.pc-tag{display:inline-block;background:rgba(201,148,58,.12);color:var(--gold);font-size:.58rem;letter-spacing:3px;text-transform:uppercase;padding:.25rem .7rem;border-radius:2px;margin-bottom:1rem;}
+.pc-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:.5rem;color:var(--navy);}
+.pc-desc{font-size:.82rem;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;}
+.pc-meta{display:flex;gap:1.5rem;}
+.pc-m{font-size:.72rem;letter-spacing:1px;color:var(--muted2);display:flex;align-items:center;gap:.4rem;}
+.pc-m strong{color:var(--navy);font-weight:600;}
+.pc-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:1.2rem;text-decoration:none;transition:.2s;font-weight:500;}
+.pc-link:hover{gap:.8rem;}
+
+/* ── WHY US ── */
+#why{background:var(--bg2);}
+.why-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.why-imgs{position:relative;}
+.wimg-main{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block;box-shadow:var(--s2);filter:saturate(.9);}
+.wimg-float{position:absolute;bottom:-2.5rem;right:-2rem;width:52%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:6px solid var(--bg2);box-shadow:var(--s1);filter:saturate(.9);}
+.why-badge{position:absolute;top:2rem;left:-1.5rem;width:90px;height:90px;background:var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;box-shadow:var(--s1);}
+.wb-n{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1;}
+.wb-t{font-size:.4rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.75);margin-top:.15rem;}
+.why-text .sub{max-width:100%;margin-bottom:1.5rem;}
+.pull-quote{border-left:3px solid var(--gold);padding-left:1.5rem;margin:2rem 0;font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;color:var(--navy2);line-height:1.65;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.wf{background:var(--bg);border:1px solid var(--border);padding:1.2rem;border-radius:4px;transition:.25s;}
+.wf:hover{border-color:rgba(201,148,58,.3);box-shadow:var(--s1);}
+.wf-icon{font-size:1.2rem;margin-bottom:.5rem;display:block;}
+.wf-name{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;margin-bottom:.3rem;color:var(--navy);}
+.wf-desc{font-size:.76rem;font-weight:300;color:var(--muted);line-height:1.6;}
+
+/* ── DEPARTMENTS ── */
+#depts{background:var(--navy);}
+#depts .lbl::before{background:var(--gold2);}
+#depts .lbl{color:var(--gold2);}
+#depts h2{color:var(--bg);}
+#depts h2 em{color:var(--gold2);}
+#depts .sub{color:rgba(247,244,239,.4);}
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);}
+.dept{background:var(--navy);padding:2.2rem 1.8rem;position:relative;overflow:hidden;cursor:default;transition:background .3s;}
+.dept::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.dept:hover{background:var(--navy2);}
+.dept:hover::after{transform:scaleX(1);}
+.dept-icon{font-size:2rem;margin-bottom:1.2rem;display:block;}
+.dept-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--bg);margin-bottom:.5rem;}
+.dept-desc{font-size:.78rem;font-weight:300;color:rgba(247,244,239,.4);line-height:1.7;margin-bottom:1rem;}
+.dept-count{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold2);}
+.dept-count-lbl{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,239,.3);margin-top:.2rem;}
+
+/* ── GALLERY ── */
+#gallery{padding:0;background:var(--bg3);}
+.gal-row{display:flex;height:300px;overflow:hidden;}
+.gal-img{flex:1;overflow:hidden;position:relative;cursor:pointer;transition:flex .6s cubic-bezier(.4,0,.2,1);}
+.gal-img:hover{flex:2.5;}
+.gal-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.85);transition:filter .5s,transform .6s;}
+.gal-img:hover img{filter:saturate(1) brightness(.95);transform:scale(1.04);}
+.gal-cap{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;background:linear-gradient(to top,rgba(13,27,42,.8),transparent);font-family:'Playfair Display',serif;font-style:italic;font-size:.82rem;color:rgba(255,255,255,.65);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;}
+.gal-img:hover .gal-cap{opacity:1;transform:none;}
+
+/* ── TESTIMONIALS ── */
+#reviews{background:var(--bg);}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.rc{background:var(--bg2);border:1px solid var(--border);padding:2rem;border-radius:4px;transition:transform .4s,box-shadow .4s,border-color .3s;transform-style:preserve-3d;cursor:default;}
+.rc:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:var(--s2);border-color:rgba(201,148,58,.3);}
+.rc-q{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);opacity:.18;line-height:.8;margin-bottom:.8rem;}
+.rc-text{font-size:.84rem;font-weight:300;color:var(--muted);line-height:1.8;margin-bottom:1.2rem;font-style:italic;}
+.rc-stars{color:var(--gold);letter-spacing:3px;font-size:.7rem;margin-bottom:1rem;}
+.rc-person{display:flex;align-items:center;gap:.8rem;}
+.rc-av{width:38px;height:38px;border-radius:50%;border:2px solid rgba(201,148,58,.3);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.78rem;font-weight:700;color:var(--gold);}
+.rc-name{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--navy);}
+.rc-since{font-size:.62rem;letter-spacing:1px;color:var(--muted2);}
+
+/* ── ADMISSIONS / CONTACT ── */
+#admissions{background:var(--navy2);}
+#admissions .lbl::before{background:var(--gold2);}
+#admissions .lbl{color:var(--gold2);}
+#admissions h2{color:var(--bg);}
+#admissions h2 em{color:var(--gold2);}
+#admissions .sub{color:rgba(247,244,239,.4);}
+.adm-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;}
+.vi{display:flex;gap:1.2rem;align-items:flex-start;padding:1.3rem 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.vi:last-child{border:none;}
+.vi-ico{width:42px;height:42px;border:1px solid rgba(255,255,255,.1);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.vi-lbl{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:rgba(247,244,239,.3);margin-bottom:.3rem;}
+.vi-val{font-size:.85rem;font-weight:300;color:rgba(247,244,239,.65);line-height:1.6;}
+.map-ph{margin-top:2rem;width:100%;height:180px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:rgba(255,255,255,.25);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;position:relative;overflow:hidden;}
+.map-ph::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 32px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 32px);}
+.map-ph .pin{font-size:1.6rem;z-index:1;animation:bn 2.5s ease-in-out infinite;}
+.map-ph span{z-index:1;}
+.cf-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:2.5rem;border-radius:4px;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(247,244,239,.35);margin-bottom:.4rem;}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--bg);padding:.78rem 1rem;font-family:'Jost',sans-serif;font-size:.9rem;outline:none;border-radius:2px;transition:.25s;appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold2);}
+.fg textarea{resize:none;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.cf-done{display:none;text-align:center;padding:3rem 1rem;}
+.cf-done .tic{font-size:2.5rem;margin-bottom:1rem;}
+.cf-done h3{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:var(--gold2);}
+.cf-done p{font-size:.82rem;font-weight:300;color:rgba(247,244,239,.4);margin-top:.5rem;}
+
+/* ── FOOTER ── */
+footer{background:#080E14;border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.flogo{text-decoration:none;display:flex;align-items:center;gap:.7rem;}
+.flogo-m{width:28px;height:28px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:#fff;}
+.flogo-t{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:rgba(247,244,239,.35);}
+.flinks{display:flex;gap:1.8rem;list-style:none;}
+.flinks a{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,239,.22);text-decoration:none;transition:.2s;}
+.flinks a:hover{color:var(--gold2);}
+.fcr{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:rgba(247,244,239,.18);}
+
+/* ── WA ── */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:300;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:.3s;animation:pop .5s 2s backwards;}
+.wa:hover{transform:scale(1.1);}
+.wa::before{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.4);animation:wap 2.5s infinite;}
+.wa svg{width:26px;height:26px;fill:#fff;position:relative;z-index:1;}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes bn{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wap{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.8);opacity:0}}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sp{0%,100%{opacity:1}50%{opacity:.2}}
+
+@media(max-width:1100px){.dept-grid{grid-template-columns:repeat(2,1fr);}.rev-grid{grid-template-columns:repeat(2,1fr);}.strip-row{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){.prog-grid{grid-template-columns:1fr 1fr;}.why-layout{grid-template-columns:1fr;gap:3rem;}.wimg-float,.why-badge{display:none;}.adm-layout{grid-template-columns:1fr;gap:2.5rem;}}
+@media(max-width:768px){.nav-links{display:none;position:fixed;inset:0;background:rgba(247,244,239,.97);flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:500;}.nav-links.open{display:flex;}.hbg{display:flex;}.slide-caption{display:none;}section{padding:6rem 6%;}.gal-row{height:200px;}}
+@media(max-width:560px){.prog-grid{grid-template-columns:1fr;}.dept-grid{grid-template-columns:1fr 1fr;}.rev-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}footer{flex-direction:column;text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-mark">CI</div>
+    <div class="logo-text">Cochin Institute<span>of Excellence</span></div>
+  </a>
+  <ul class="nav-links" id="nl">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#depts">Departments</a></li>
+    <li><a href="#reviews">Alumni</a></li>
+    <li><a href="#admissions" class="napply">Apply Now</a></li>
+  </ul>
+  <div class="hbg" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<section id="hero">
+  <div class="slides">
+    <div class="slide sl1 active"></div>
+    <div class="slide sl2"></div>
+    <div class="slide sl3"></div>
+  </div>
+  <div class="hero-ov"></div>
+  <div class="slide-watermark" id="swm">01</div>
+  <div class="hero-progress" id="hprog"></div>
+  <div class="hero-dots" id="hdots">
+    <div class="hdot active" onclick="goTo(0)"></div>
+    <div class="hdot" onclick="goTo(1)"></div>
+    <div class="hdot" onclick="goTo(2)"></div>
+  </div>
+  <div class="slide-caption">
+    <div class="sc-num" id="scNum">01 / 03</div>
+    <div class="sc-label" id="scLabel">Where Futures Begin</div>
+  </div>
+  <div class="hero-content">
+    <div class="h-eyebrow">Cochin, Kerala — Est. 1998</div>
+    <h1 class="ih">
+      Shape Your<br>
+      <em>Future,</em><br>
+      <span class="outline">Define</span><br>
+      Your Legacy.
+    </h1>
+    <p class="h-sub">A premier institution in the heart of Kochi, nurturing brilliant minds across science, technology, commerce, and the arts for over 25 years.</p>
+    <div class="h-btns">
+      <a href="#admissions" class="btn-gold">Apply for 2025 →</a>
+      <a href="#programs" class="btn-ghost-w">Explore Programs</a>
+    </div>
+  </div>
+  <div class="scroll-i">Scroll Down</div>
+</section>
+
+<section id="strip">
+  <div class="strip-row">
+    <div class="strip-item r"><div class="strip-ico">🎓</div><div><div class="strip-lbl">Graduates</div><div class="strip-val">12,000+ Alumni Worldwide</div></div></div>
+    <div class="strip-item r d1"><div class="strip-ico">📚</div><div><div class="strip-lbl">Programs</div><div class="strip-val">40+ Courses Offered</div></div></div>
+    <div class="strip-item r d2"><div class="strip-ico">🏆</div><div><div class="strip-lbl">Ranking</div><div class="strip-val">Top 10 in Kerala</div></div></div>
+    <div class="strip-item r d3"><div class="strip-ico">🌐</div><div><div class="strip-lbl">Placements</div><div class="strip-val">94% Placement Rate</div></div></div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="w">
+    <div class="lbl r">What We Offer</div>
+    <h2 class="r d1">Our <em>Programs</em></h2>
+    <p class="sub r d2">Industry-aligned curricula crafted by seasoned academics and working professionals across every major discipline.</p>
+    <div class="prog-grid r d3">
+      <div class="pcard">
+        <div class="pc-img"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=80" alt="Tech"></div>
+        <div class="pc-body">
+          <span class="pc-tag">Undergraduate</span>
+          <div class="pc-name">B.Tech — Computer Science</div>
+          <p class="pc-desc">Full-stack development, AI/ML, data science, and cybersecurity. Built for the next generation of tech leaders.</p>
+          <div class="pc-meta">
+            <div class="pc-m">⏱ <strong>4 Years</strong></div>
+            <div class="pc-m">💺 <strong>120 Seats</strong></div>
+          </div>
+          <a href="#admissions" class="pc-link">Apply Now →</a>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pc-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80" alt="Commerce"></div>
+        <div class="pc-body">
+          <span class="pc-tag">Undergraduate</span>
+          <div class="pc-name">B.Com — Business & Finance</div>
+          <p class="pc-desc">Accounting, financial management, taxation, and entrepreneurship — integrated with live industry projects.</p>
+          <div class="pc-meta">
+            <div class="pc-m">⏱ <strong>3 Years</strong></div>
+            <div class="pc-m">💺 <strong>90 Seats</strong></div>
+          </div>
+          <a href="#admissions" class="pc-link">Apply Now →</a>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pc-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80" alt="Management"></div>
+        <div class="pc-body">
+          <span class="pc-tag">Postgraduate</span>
+          <div class="pc-name">MBA — General Management</div>
+          <p class="pc-desc">Leadership, strategy, operations, and marketing. Mentored by CEOs and industry veterans from across India.</p>
+          <div class="pc-meta">
+            <div class="pc-m">⏱ <strong>2 Years</strong></div>
+            <div class="pc-m">💺 <strong>60 Seats</strong></div>
+          </div>
+          <a href="#admissions" class="pc-link">Apply Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="w">
+    <div class="why-layout r">
+      <div class="why-imgs">
+        <img class="wimg-main" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=80" alt="Campus">
+        <img class="wimg-float" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&q=80" alt="Students">
+        <div class="why-badge"><div class="wb-n">25</div><div class="wb-t">Years Strong</div></div>
+      </div>
+      <div class="why-text">
+        <div class="lbl">Why Cochin Institute</div>
+        <h2>Where Knowledge<br><em>Meets Purpose.</em></h2>
+        <div class="pull-quote">"We don't just teach subjects. We shape perspectives, nurture curiosity, and build the courage to lead."<br>— Dr. Rajan Nair, Principal</div>
+        <p class="sub">Nestled in the cultural heart of Kochi, our campus is a space where tradition and innovation coexist. Our faculty bring real-world experience into every classroom, and our infrastructure supports learning that goes far beyond textbooks.</p>
+        <div class="why-grid">
+          <div class="wf"><span class="wf-icon">🏛️</span><div class="wf-name">Heritage Campus</div><p class="wf-desc">12-acre campus blending colonial architecture with modern labs.</p></div>
+          <div class="wf"><span class="wf-icon">🧪</span><div class="wf-name">Research Labs</div><p class="wf-desc">State-of-the-art facilities for science, tech, and design students.</p></div>
+          <div class="wf"><span class="wf-icon">🤝</span><div class="wf-name">Industry Tie-ups</div><p class="wf-desc">50+ corporate partners providing internships and placements.</p></div>
+          <div class="wf"><span class="wf-icon">🌍</span><div class="wf-name">Global Exchange</div><p class="wf-desc">Semester programs with partner universities in 12 countries.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depts">
+  <div class="w">
+    <div class="lbl r">Academics</div>
+    <h2 class="r d1">Our <em>Departments</em></h2>
+    <p class="sub r d2">Eight schools of thought. One shared commitment to excellence.</p>
+    <div class="dept-grid r d3">
+      <div class="dept"><span class="dept-icon">💻</span><div class="dept-name">Computer Science</div><p class="dept-desc">AI, ML, full-stack, cybersecurity, and software engineering.</p><div class="dept-count">340</div><div class="dept-count-lbl">Students Enrolled</div></div>
+      <div class="dept"><span class="dept-icon">⚙️</span><div class="dept-name">Mechanical Engineering</div><p class="dept-desc">Design, thermodynamics, robotics, and industrial systems.</p><div class="dept-count">280</div><div class="dept-count-lbl">Students Enrolled</div></div>
+      <div class="dept"><span class="dept-icon">📊</span><div class="dept-name">Commerce & Finance</div><p class="dept-desc">Accounting, taxation, investment, and entrepreneurship.</p><div class="dept-count">310</div><div class="dept-count-lbl">Students Enrolled</div></div>
+      <div class="dept"><span class="dept-icon">🎨</span><div class="dept-name">Design & Fine Arts</div><p class="dept-desc">Visual communication, UX, illustration, and media design.</p><div class="dept-count">160</div><div class="dept-count-lbl">Students Enrolled</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="gal-row">
+    <div class="gal-img"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80" alt="Library"><div class="gal-cap">Central Library</div></div>
+    <div class="gal-img"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80" alt="Lab"><div class="gal-cap">Research Lab</div></div>
+    <div class="gal-img"><img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80" alt="Campus"><div class="gal-cap">Main Campus</div></div>
+    <div class="gal-img"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80" alt="Graduation"><div class="gal-cap">Convocation Day</div></div>
+    <div class="gal-img"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80" alt="Tech Lab"><div class="gal-cap">Tech Lab</div></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="w">
+    <div class="lbl r">Alumni Voice</div>
+    <h2 class="r d1">What Our <em>Graduates</em> Say</h2>
+    <p class="sub r d2">Their journeys began here. Hear what they remember most.</p>
+    <div class="rev-grid r d3">
+      <div class="rc"><div class="rc-q">"</div><p class="rc-text">Cochin Institute gave me more than a degree — it gave me clarity of purpose and the confidence to pursue it anywhere in the world.</p><div class="rc-stars">★★★★★</div><div class="rc-person"><div class="rc-av">AP</div><div><div class="rc-name">Arjun Pillai</div><div class="rc-since">B.Tech CSE · Batch 2019 · Now at Google</div></div></div></div>
+      <div class="rc"><div class="rc-q">"</div><p class="rc-text">The faculty here are genuinely invested in students. My professor stayed back two hours every week just to discuss my thesis. That's rare.</p><div class="rc-stars">★★★★★</div><div class="rc-person"><div class="rc-av">RM</div><div><div class="rc-name">Riya Menon</div><div class="rc-since">MBA · Batch 2021 · Now at Deloitte</div></div></div></div>
+      <div class="rc"><div class="rc-q">"</div><p class="rc-text">The industry tie-ups made all the difference. I had my placement offer before I even sat for the exams. That kind of network is priceless.</p><div class="rc-stars">★★★★★</div><div class="rc-person"><div class="rc-av">SK</div><div><div class="rc-name">Suresh Kumar</div><div class="rc-since">B.Com · Batch 2020 · Now at KPMG</div></div></div></div>
+      <div class="rc"><div class="rc-q">"</div><p class="rc-text">I came from a small town with big dreams. This campus made me believe both could exist. The global exchange program changed my life.</p><div class="rc-stars">★★★★★</div><div class="rc-person"><div class="rc-av">NJ</div><div><div class="rc-name">Nisha Jacob</div><div class="rc-since">B.Design · Batch 2022 · Now at Adobe</div></div></div></div>
+      <div class="rc"><div class="rc-q">"</div><p class="rc-text">The campus life is as rich as the academics. Cultural fests, hackathons, sports — it teaches you how to manage everything at once.</p><div class="rc-stars">★★★★★</div><div class="rc-person"><div class="rc-av">MT</div><div><div class="rc-name">Mathew Thomas</div><div class="rc-since">B.Tech Mech · Batch 2018 · Now at ISRO</div></div></div></div>
+      <div class="rc"><div class="rc-q">"</div><p class="rc-text">Three years here and I still come back every Alumni Day. It genuinely feels like home — and that's a testament to how this place is built.</p><div class="rc-stars">★★★★★</div><div class="rc-person"><div class="rc-av">DS</div><div><div class="rc-name">Divya Shenoy</div><div class="rc-since">MBA · Batch 2020 · Entrepreneur</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="admissions">
+  <div class="w">
+    <div class="lbl r">Admissions 2025</div>
+    <h2 class="r d1">Begin Your <em>Journey</em></h2>
+    <p class="sub r d2">Applications are open for the 2025–26 academic year. Limited seats available across all programs.</p>
+    <div class="adm-layout r d3">
+      <div>
+        <div class="vi"><div class="vi-ico">📍</div><div><div class="vi-lbl">Campus Address</div><div class="vi-val">14 Marine Drive Road, Ernakulam<br>Kochi, Kerala 682 011</div></div></div>
+        <div class="vi"><div class="vi-ico">📞</div><div><div class="vi-lbl">Admissions Office</div><div class="vi-val">+91 484 256 7890<br>Mon–Sat, 9AM–5PM</div></div></div>
+        <div class="vi"><div class="vi-ico">✉️</div><div><div class="vi-lbl">Email</div><div class="vi-val">admissions@cochinins.edu.in<br>Replies within 24 hours</div></div></div>
+        <div class="vi"><div class="vi-ico">📅</div><div><div class="vi-lbl">Key Dates</div><div class="vi-val">Applications open: Jan 1, 2025<br>Last date: March 31, 2025</div></div></div>
+        <div class="map-ph"><span class="pin">📍</span><span>Google Maps Embed Here</span></div>
+      </div>
+      <div class="cf-box">
+        <div id="cfw">
+          <div class="fg2">
+            <div class="fg"><label>First Name</label><input type="text" id="fn" placeholder="Arjun"></div>
+            <div class="fg"><label>Last Name</label><input type="text" id="fl" placeholder="Menon"></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" id="fe" placeholder="arjun@example.com"></div>
+          <div class="fg"><label>Phone</label><input type="tel" id="fp" placeholder="+91 98765 43210"></div>
+          <div class="fg">
+            <label>Program of Interest</label>
+            <select id="ft">
+              <option value="">Select a program</option>
+              <option>B.Tech — Computer Science</option>
+              <option>B.Tech — Mechanical Engineering</option>
+              <option>B.Com — Business & Finance</option>
+              <option>B.Design — Visual Communication</option>
+              <option>MBA — General Management</option>
+              <option>Other / Not Sure Yet</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message / Questions</label><textarea id="fm" rows="3" placeholder="Tell us about yourself or ask any questions..."></textarea></div>
+          <button class="btn-gold" style="width:100%;justify-content:center;margin-top:.5rem" onclick="submitForm()">Submit Application →</button>
+        </div>
+        <div class="cf-done" id="cfd">
+          <div class="tic">🎓</div>
+          <h3>Application Received!</h3>
+          <p>Our admissions team will contact you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="flogo"><div class="flogo-m">CI</div><div class="flogo-t">Cochin Institute</div></a>
+  <ul class="flinks">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#depts">Departments</a></li>
+    <li><a href="#reviews">Alumni</a></li>
+    <li><a href="#admissions">Admissions</a></li>
+  </ul>
+  <span class="fcr">© 2025 Cochin Institute of Excellence</span>
+</footer>
+
+<a href="https://wa.me/914842567890" target="_blank" class="wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60));
+function toggleNav(){document.getElementById('nl').classList.toggle('open');}
+document.querySelectorAll('#nl a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nl').classList.remove('open')));
+const slides=document.querySelectorAll('.slide'),hdots=document.querySelectorAll('.hdot');
+const LABELS=['Where Futures Begin','Knowledge Meets Purpose','Building Tomorrow\'s Leaders'];
+const NUMS=['01 / 03','02 / 03','03 / 03'],WMS=['01','02','03'];
+let cur=0,prog=0,iv;
+function goTo(n){slides[cur].classList.remove('active');hdots[cur].classList.remove('active');cur=n;slides[cur].classList.add('active');hdots[cur].classList.add('active');document.getElementById('scLabel').textContent=LABELS[cur];document.getElementById('scNum').textContent=NUMS[cur];document.getElementById('swm').textContent=WMS[cur];prog=0;document.getElementById('hprog').style.width='0%';}
+clearInterval(iv);iv=setInterval(()=>{prog+=100/55;document.getElementById('hprog').style.width=Math.min(prog,100)+'%';if(prog>=100){goTo((cur+1)%slides.length);}},100);
+document.querySelectorAll('.pcard,.rc,.wf').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*5}deg) translateY(-5px)`;});c.addEventListener('mouseleave',()=>c.style.transform='');});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+function submitForm(){const n=document.getElementById('fn').value.trim(),e=document.getElementById('fe').value.trim();if(!n||!e){alert('Please enter your name and email.');return;}document.getElementById('cfw').style.display='none';const d=document.getElementById('cfd');d.style.display='block';d.style.animation='up .4s forwards';}
+</script>
+</body>
+</html>
